@@ -1,0 +1,9 @@
+#include <winsock2.h>
+#include <windows.h>
+#include <ws2tcpip.h>
+#include <commctrl.h>
+#include <winsvc.h>
+#include <winhttp.h>
+#include <iphlpapi.h>
+#include <setupapi.h>
+#include <stddef.h>

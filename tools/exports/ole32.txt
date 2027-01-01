@@ -1,0 +1,17 @@
+CLSIDFromString
+CoCreateGuid
+CoCreateInstance
+CoGetMalloc
+CoInitialize
+CoInitializeEx
+CoIsHandlerConnected
+CoTaskMemAlloc
+CoTaskMemFree
+CoTaskMemRealloc
+CoUninitialize
+IIDFromString
+OleInitialize
+OleUninitialize
+StringFromCLSID
+StringFromGUID2
+StringFromIID

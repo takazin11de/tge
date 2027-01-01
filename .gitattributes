@@ -1,0 +1,11 @@
+* text=auto
+*.cmd text eol=crlf
+*.py text eol=lf
+*.a binary
+*.bin binary
+*.dat binary
+*.ico binary
+*.bmp binary
+*.png binary
+
+*.vsix binary

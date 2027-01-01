@@ -1,0 +1,5 @@
+WICConvertBitmapSource
+WICCreateBitmapFromSection
+WICMapSchemaToName
+WICMapGuidToShortName
+WICMapShortNameToGuid

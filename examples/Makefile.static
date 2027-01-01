@@ -1,0 +1,13 @@
+# From repository root: mingw32-make static
+TGE ?= ./tge.exe
+.DELETE_ON_ERROR:
+static-example.exe: example.o libfact.a tge.exe
+	$(TGE) link example.o libfact.a -o $@
+
+libfact.a: fact.o tge.exe
+	$(TGE) archive -o $@ fact.o
+
+%.o: examples/%.c tge.exe
+	$(TGE) cc -c -MMD -MP -o $@ $<
+
+-include example.d fact.d

@@ -1,0 +1,7 @@
+DwmEnableBlurBehindWindow
+DwmExtendFrameIntoClientArea
+DwmFlush
+DwmGetColorizationColor
+DwmGetWindowAttribute
+DwmIsCompositionEnabled
+DwmSetWindowAttribute

@@ -1,0 +1,4 @@
+timeBeginPeriod
+timeEndPeriod
+timeGetTime
+waveOutGetNumDevs

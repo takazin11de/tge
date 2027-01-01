@@ -1,0 +1,83 @@
+#pragma once
+#include <_wcc_win.h>
+#include <winsock2.h>
+#define MAX_ADAPTER_ADDRESS_LENGTH 8
+#define MAX_DHCPV6_DUID_LENGTH 130
+#define MAX_DNS_SUFFIX_STRING_LENGTH 256
+#define GAA_FLAG_SKIP_UNICAST 1
+#define GAA_FLAG_SKIP_ANYCAST 2
+#define GAA_FLAG_SKIP_MULTICAST 4
+#define GAA_FLAG_SKIP_DNS_SERVER 8
+#define GAA_FLAG_INCLUDE_PREFIX 16
+#define GAA_FLAG_SKIP_FRIENDLY_NAME 32
+#define GAA_FLAG_INCLUDE_WINS_INFO 64
+#define GAA_FLAG_INCLUDE_GATEWAYS 128
+#define GAA_FLAG_INCLUDE_ALL_INTERFACES 256
+#define GAA_FLAG_INCLUDE_ALL_COMPARTMENTS 512
+#define GAA_FLAG_INCLUDE_TUNNEL_BINDINGORDER 1024
+#define IF_TYPE_ETHERNET_CSMACD 6
+#define IF_TYPE_SOFTWARE_LOOPBACK 24
+#define IF_TYPE_IEEE80211 71
+#define IF_TYPE_TUNNEL 131
+typedef ULONG IF_INDEX,IFTYPE,NET_IFINDEX,NET_IF_COMPARTMENT_ID;
+typedef int IP_PREFIX_ORIGIN,IP_SUFFIX_ORIGIN,IP_DAD_STATE,NET_IF_CONNECTION_TYPE,TUNNEL_TYPE;
+typedef enum {IfOperStatusUp=1,IfOperStatusDown,IfOperStatusTesting,IfOperStatusUnknown,IfOperStatusDormant,IfOperStatusNotPresent,IfOperStatusLowerLayerDown} IF_OPER_STATUS;
+typedef union {ULONGLONG Value;struct{ULONGLONG Reserved:24,NetLuidIndex:24,IfType:16;} Info;} NET_LUID,IF_LUID;
+typedef struct _IP_ADAPTER_DNS_SUFFIX {
+ struct _IP_ADAPTER_DNS_SUFFIX *Next; WCHAR String[MAX_DNS_SUFFIX_STRING_LENGTH];
+} IP_ADAPTER_DNS_SUFFIX,*PIP_ADAPTER_DNS_SUFFIX;
+typedef struct _IP_ADAPTER_UNICAST_ADDRESS {
+ union {ULONGLONG Alignment;struct {ULONG Length;DWORD Flags;};};
+ struct _IP_ADAPTER_UNICAST_ADDRESS *Next; SOCKET_ADDRESS Address;
+ IP_PREFIX_ORIGIN PrefixOrigin;IP_SUFFIX_ORIGIN SuffixOrigin;IP_DAD_STATE DadState;
+ ULONG ValidLifetime,PreferredLifetime,LeaseLifetime;BYTE OnLinkPrefixLength;
+} IP_ADAPTER_UNICAST_ADDRESS,*PIP_ADAPTER_UNICAST_ADDRESS;
+typedef struct _IP_ADAPTER_ANYCAST_ADDRESS {
+ union {ULONGLONG Alignment;struct {ULONG Length;DWORD Flags;};};
+ struct _IP_ADAPTER_ANYCAST_ADDRESS *Next; SOCKET_ADDRESS Address;
+} IP_ADAPTER_ANYCAST_ADDRESS,*PIP_ADAPTER_ANYCAST_ADDRESS;
+typedef struct _IP_ADAPTER_MULTICAST_ADDRESS {
+ union {ULONGLONG Alignment;struct {ULONG Length;DWORD Flags;};};
+ struct _IP_ADAPTER_MULTICAST_ADDRESS *Next; SOCKET_ADDRESS Address;
+} IP_ADAPTER_MULTICAST_ADDRESS,*PIP_ADAPTER_MULTICAST_ADDRESS;
+typedef struct _IP_ADAPTER_DNS_SERVER_ADDRESS {
+ union {ULONGLONG Alignment;struct {ULONG Length;DWORD Reserved;};};
+ struct _IP_ADAPTER_DNS_SERVER_ADDRESS *Next; SOCKET_ADDRESS Address;
+} IP_ADAPTER_DNS_SERVER_ADDRESS,*PIP_ADAPTER_DNS_SERVER_ADDRESS;
+typedef struct _IP_ADAPTER_PREFIX {
+ union {ULONGLONG Alignment;struct {ULONG Length;DWORD Flags;};};
+ struct _IP_ADAPTER_PREFIX *Next; SOCKET_ADDRESS Address;
+ ULONG PrefixLength;
+} IP_ADAPTER_PREFIX,*PIP_ADAPTER_PREFIX;
+typedef struct _IP_ADAPTER_WINS_SERVER_ADDRESS {
+ union {ULONGLONG Alignment;struct {ULONG Length;DWORD Reserved;};};
+ struct _IP_ADAPTER_WINS_SERVER_ADDRESS *Next; SOCKET_ADDRESS Address;
+} IP_ADAPTER_WINS_SERVER_ADDRESS,*PIP_ADAPTER_WINS_SERVER_ADDRESS;
+typedef struct _IP_ADAPTER_GATEWAY_ADDRESS {
+ union {ULONGLONG Alignment;struct {ULONG Length;DWORD Reserved;};};
+ struct _IP_ADAPTER_GATEWAY_ADDRESS *Next; SOCKET_ADDRESS Address;
+} IP_ADAPTER_GATEWAY_ADDRESS,*PIP_ADAPTER_GATEWAY_ADDRESS;
+typedef struct _IP_ADAPTER_ADDRESSES {
+ union {ULONGLONG Alignment;struct {ULONG Length;IF_INDEX IfIndex;};};
+ struct _IP_ADAPTER_ADDRESSES *Next; PCHAR AdapterName;
+ PIP_ADAPTER_UNICAST_ADDRESS FirstUnicastAddress;
+ PIP_ADAPTER_ANYCAST_ADDRESS FirstAnycastAddress;
+ PIP_ADAPTER_MULTICAST_ADDRESS FirstMulticastAddress;
+ PIP_ADAPTER_DNS_SERVER_ADDRESS FirstDnsServerAddress;
+ PWCHAR DnsSuffix,Description,FriendlyName;
+ BYTE PhysicalAddress[MAX_ADAPTER_ADDRESS_LENGTH]; ULONG PhysicalAddressLength;
+ union {ULONG Flags;struct {
+  ULONG DdnsEnabled:1,RegisterAdapterSuffix:1,Dhcpv4Enabled:1,ReceiveOnly:1,NoMulticast:1;
+  ULONG Ipv6OtherStatefulConfig:1,NetbiosOverTcpipEnabled:1,Ipv4Enabled:1,Ipv6Enabled:1,Ipv6ManagedAddressConfigurationSupported:1;
+ };};
+ ULONG Mtu; IFTYPE IfType; IF_OPER_STATUS OperStatus; IF_INDEX Ipv6IfIndex;
+ ULONG ZoneIndices[16]; PIP_ADAPTER_PREFIX FirstPrefix;
+ ULONGLONG TransmitLinkSpeed,ReceiveLinkSpeed;
+ PIP_ADAPTER_WINS_SERVER_ADDRESS FirstWinsServerAddress;
+ PIP_ADAPTER_GATEWAY_ADDRESS FirstGatewayAddress;
+ ULONG Ipv4Metric,Ipv6Metric; IF_LUID Luid; SOCKET_ADDRESS Dhcpv4Server;
+ NET_IF_COMPARTMENT_ID CompartmentId; GUID NetworkGuid;
+ NET_IF_CONNECTION_TYPE ConnectionType; TUNNEL_TYPE TunnelType;
+ SOCKET_ADDRESS Dhcpv6Server; BYTE Dhcpv6ClientDuid[MAX_DHCPV6_DUID_LENGTH];
+ ULONG Dhcpv6ClientDuidLength,Dhcpv6Iaid; PIP_ADAPTER_DNS_SUFFIX FirstDnsSuffix;
+} IP_ADAPTER_ADDRESSES,*PIP_ADAPTER_ADDRESSES;

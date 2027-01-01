@@ -1,0 +1,101 @@
+﻿N3096,case,expected,observed,source
+6.3,enum unary plus,accept,accept,"enum E: unsigned char {A}; static_assert(_Generic(+(enum E)1,int:1,default:0));"
+6.3,enum short,accept,accept,enum E: short {A}; static_assert(sizeof(+(enum E)1)==sizeof(int));
+6.3,unsigned short promotion,accept,accept,"static_assert(_Generic(+(unsigned short)65535,int:1,default:0));"
+6.3,bool promotion,accept,accept,"static_assert(_Generic(+true,int:1,default:0));"
+6.3,bit precise promotion,accept,accept,"static_assert(_Generic(+(unsigned _BitInt(7))1,unsigned _BitInt(7):1,default:0));"
+6.3,unsigned field,accept,accept,"struct B {unsigned b:9;}; static_assert(_Generic(+((struct B*)0)->b,int:1,default:0));"
+6.3,LLP64 same precision,accept,accept,"static_assert(_Generic(1u+1L,unsigned long:1,default:0));"
+6.3,wider signed,accept,accept,"static_assert(_Generic(1u+1LL,long long:1,default:0));"
+6.3,shift result,accept,accept,"static_assert(_Generic((short)1<<2ULL,int:1,default:0));"
+6.3,conditional promotions,accept,accept,"static_assert(_Generic(1?(short)2:(short)3,int:1,default:0));"
+6.3,float rank,accept,accept,"static_assert(_Generic(1.0f+2,float:1,default:0));"
+6.3,unsigned conversion,accept,accept,static_assert((unsigned char)-1==255);
+6.3,bool conversion,accept,accept,static_assert((bool)256 && !(bool)0);
+6.3,negative signed unsigned,accept,accept,static_assert(!(-1<1u));
+6.3,pointer float,reject,reject,int *v=(int*)1.5;
+6.3,pointer integer,reject,reject,int *v=7;
+6.3,discard const,reject,reject,const int v=1; int *p=&v;
+6.3,bad shift,reject,reject,int v=1<<1.0;
+6.3,float remainder,reject,reject,int v=2.0%2;
+6.6/6.7,braced string,accept,accept,"char text[]={""ab"",}; static_assert(sizeof(text)==3);"
+6.6/6.7,braced exact,accept,accept,"char text[2]={""ab""};"
+6.6/6.7,braced wide,accept,accept,"unsigned short a[]={u""AB""}; static_assert(sizeof(a)==6);"
+6.6/6.7,pointer string list,accept,accept,"char *v[]={""ab"",""cd""}; static_assert(sizeof(v)==16);"
+6.6/6.7,designated,accept,accept,"int v[]={[4]=2,3}; static_assert(sizeof(v)==24);"
+6.6/6.7,empty initializer,accept,accept,int v={};
+6.6/6.7,unevaluated comma,accept,accept,"static_assert(1 || (1,0));"
+6.6/6.7,unevaluated division,accept,accept,static_assert(0 ? 1/0 : 1);
+6.6/6.7,float operand,accept,accept,static_assert((int)1.5==1);
+6.6/6.7,static address,accept,accept,int a[4]; int *p=&a[3];
+6.6/6.7,forward tag,accept,accept,struct F; struct F {int x;};
+6.6/6.7,anonymous enum,accept,accept,enum {A=42}; static_assert(A==42);
+6.6/6.7,zero alignment,accept,accept,alignas(0) int a;
+6.6/6.7,compatible typedef,accept,accept,typedef int T; typedef int T;
+6.6/6.7,empty declaration,reject,reject,int;
+6.6/6.7,typedef empty,reject,reject,typedef int;
+6.6/6.7,zero alignment typedef,reject,reject,alignas(0) typedef int T;
+6.6/6.7,zero alignment function,reject,reject,alignas(0) int f(void);
+6.6/6.7,weak alignment,reject,reject,alignas(1) int a;
+6.6/6.7,static comma,reject,reject,"static int a=(1,2);"
+6.6/6.7,assert comma,reject,reject,"static_assert((1,2));"
+6.6/6.7,signed overflow,reject,reject,static_assert(2147483647+1);
+6.6/6.7,excess initializer,reject,reject,"int a[2]={1,2,3};"
+6.6/6.7,too long string,reject,reject,"char a[1]={""ab""};"
+6.6/6.7,duplicate init,reject,reject,int a=2; int a=3;
+6.6/6.7,inexact constexpr,reject,reject,constexpr int n=1.5;
+6.6/6.7,object in static,reject,reject,int a=1; static int b=a;
+6.6/6.7,constexpr missing,reject,reject,constexpr int z;
+6.6/6.7,conflicting type,reject,reject,extern int x; extern long x;
+6.10,conditional identifiers,accept,accept,"#if !true || false || unknown || int
+#error value
+#endif"
+6.10,defined,accept,accept,"#define N 1
+#if !defined(N) || !defined N
+#error value
+#endif"
+6.10,elifdef,accept,accept,"#define N 2
+#if 0
+#error wrong
+#elifdef N
+#else
+#error wrong
+#endif"
+6.10,identical replacement,accept,accept,"#define F(x) x + 1
+#define F(x) x   +  1
+static_assert(F(2)==3);"
+6.10,redefine after undef,accept,accept,"#define N 1
+#undef N
+#define N 2
+static_assert(N==2);"
+6.10,concat,accept,accept,"#define CAT(a,b) a ## b
+static_assert(CAT(4,2)==42);"
+6.10,va opt,accept,accept,"#define ADD(a,...) a __VA_OPT__(+ __VA_ARGS__)
+static_assert(ADD(2)==2 && ADD(2,3)==5);"
+6.10,skipped division,accept,accept,"#if 0 && 1/0
+#error wrong
+#endif"
+6.10,wide evaluation,accept,accept,"#if (1U<<40)==0
+#error width
+#endif"
+6.10,comma,reject,reject,"#if (1,1)
+#endif"
+6.10,floating,reject,reject,"#if 1.5
+#endif"
+6.10,cast,reject,reject,"#if (int)1
+#endif"
+6.10,different replacement,reject,reject,"#define N 1
+#define N 2"
+6.10,different parameter,reject,reject,"#define F(a) a
+#define F(b) b"
+6.10,invalid stringify,reject,reject,#define F(a) # b
+6.10,invalid variadic,reject,reject,#define F(a) __VA_ARGS__
+6.10,ifdef trailing,reject,reject,"#ifdef N bad
+#endif"
+6.10,endif trailing,reject,reject,"#if 1
+#endif bad"
+6.10,else trailing,reject,reject,"#if 1
+#else bad
+#endif"
+6.10,undef trailing,reject,reject,#undef N bad
+6.10,unterminated,reject,reject,#if 1

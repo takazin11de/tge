@@ -1,0 +1,6 @@
+GetAdapterIndex
+GetAdaptersAddresses
+GetBestInterface
+GetBestInterfaceEx
+GetFriendlyIfIndex
+GetNumberOfInterfaces

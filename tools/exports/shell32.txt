@@ -1,0 +1,3 @@
+CommandLineToArgvW
+ShellExecuteA
+ShellExecuteW

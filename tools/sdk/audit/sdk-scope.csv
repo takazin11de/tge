@@ -1,0 +1,13 @@
+family,raw_macro_names,name_present,name_absent
+commctrl,2749,575,2174
+wincrypt,2832,61,2771
+winbase,980,232,748
+oleauto,200,32,168
+winnt,3847,178,3669
+winuser,3200,902,2298
+d2d,36,0,36
+dwrite,23,0,23
+wincodec,914,156,758
+dxgi,1035,150,885
+d3d,10075,110,9965
+dcomp,21,9,12

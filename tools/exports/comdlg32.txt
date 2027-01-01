@@ -1,0 +1,5 @@
+CommDlgExtendedError
+GetOpenFileNameA
+GetOpenFileNameW
+GetSaveFileNameA
+GetSaveFileNameW

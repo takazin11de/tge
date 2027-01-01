@@ -1,0 +1,27 @@
+﻿expression,sdk_10.0.26100.0,observed,status
+sizeof DWM_BLURBEHIND,0x14,0x14,match
+alignof DWM_BLURBEHIND,0x1,0x1,match
+alignof IMAGE_DOS_HEADER,0x2,0x2,match
+CLSCTX_INPROC_HANDLER,missing,0x2,SDK rerun required
+CLSCTX_INPROC_SERVER,missing,0x1,SDK rerun required
+CLSCTX_LOCAL_SERVER,missing,0x4,SDK rerun required
+CLSCTX_REMOTE_SERVER,missing,0x10,SDK rerun required
+COINIT_APARTMENTTHREADED,missing,0x2,SDK rerun required
+COINIT_DISABLE_OLE1DDE,missing,0x4,SDK rerun required
+COINIT_MULTITHREADED,missing,0x0,SDK rerun required
+COINIT_SPEED_OVER_MEMORY,missing,0x8,SDK rerun required
+DWMWA_BORDER_COLOR,missing,0x22,SDK rerun required
+DWMWA_CAPTION_COLOR,missing,0x23,SDK rerun required
+DWMWA_CLOAKED,missing,0xe,SDK rerun required
+DWMWA_EXTENDED_FRAME_BOUNDS,missing,0x9,SDK rerun required
+DWMWA_SYSTEMBACKDROP_TYPE,missing,0x26,SDK rerun required
+DWMWA_TEXT_COLOR,missing,0x24,SDK rerun required
+DWMWA_USE_IMMERSIVE_DARK_MODE,missing,0x14,SDK rerun required
+DWMWA_WINDOW_CORNER_PREFERENCE,missing,0x21,SDK rerun required
+DWMWCP_DEFAULT,missing,0x0,SDK rerun required
+DWMWCP_DONOTROUND,missing,0x1,SDK rerun required
+DWMWCP_ROUND,missing,0x2,SDK rerun required
+DWMWCP_ROUNDSMALL,missing,0x3,SDK rerun required
+INET_ADDRSTRLEN,0x16,0x16,match
+IPPROTO_TCP,missing,0x6,SDK rerun required
+IPPROTO_UDP,missing,0x11,SDK rerun required

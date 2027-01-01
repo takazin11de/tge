@@ -1,0 +1,242 @@
+﻿header,symbol,prototype,dll
+winuser.h,AreDpiAwarenessContextsEqual,"BOOL AreDpiAwarenessContextsEqual(DPI_AWARENESS_CONTEXT,DPI_AWARENESS_CONTEXT);",user32.dll
+winuser.h,CalculatePopupWindowPosition,"BOOL CalculatePopupWindowPosition(const POINT*,const SIZE*,UINT,RECT*,RECT*);",user32.dll
+winuser.h,CascadeWindows,"WORD CascadeWindows(HWND,UINT,const RECT*,UINT,const HWND*);",user32.dll
+winuser.h,ChangeDisplaySettingsA,"LONG ChangeDisplaySettingsA(DEVMODEA*,DWORD);",user32.dll
+winuser.h,ChangeDisplaySettingsExA,"LONG ChangeDisplaySettingsExA(LPCSTR,DEVMODEA*,HWND,DWORD,LPVOID);",user32.dll
+winuser.h,ChangeDisplaySettingsExW,"LONG ChangeDisplaySettingsExW(LPCWSTR,DEVMODEW*,HWND,DWORD,LPVOID);",user32.dll
+winuser.h,ChangeDisplaySettingsW,"LONG ChangeDisplaySettingsW(DEVMODEW*,DWORD);",user32.dll
+winuser.h,CharLowerA,LPSTR CharLowerA(LPSTR);,user32.dll
+winuser.h,CharLowerBuffA,"DWORD CharLowerBuffA(LPSTR,DWORD);",user32.dll
+winuser.h,CharLowerBuffW,"DWORD CharLowerBuffW(LPWSTR,DWORD);",user32.dll
+winuser.h,CharLowerW,LPWSTR CharLowerW(LPWSTR);,user32.dll
+winuser.h,CharNextA,LPSTR CharNextA(LPCSTR);,user32.dll
+winuser.h,CharNextW,LPWSTR CharNextW(LPCWSTR);,user32.dll
+winuser.h,CharPrevA,"LPSTR CharPrevA(LPCSTR,LPCSTR);",user32.dll
+winuser.h,CharPrevW,"LPWSTR CharPrevW(LPCWSTR,LPCWSTR);",user32.dll
+winuser.h,CharUpperA,LPSTR CharUpperA(LPSTR);,user32.dll
+winuser.h,CharUpperBuffA,"DWORD CharUpperBuffA(LPSTR,DWORD);",user32.dll
+winuser.h,CharUpperBuffW,"DWORD CharUpperBuffW(LPWSTR,DWORD);",user32.dll
+winuser.h,CharUpperW,LPWSTR CharUpperW(LPWSTR);,user32.dll
+winuser.h,CheckMenuItem,"UINT CheckMenuItem(HMENU,UINT,UINT);",user32.dll
+winuser.h,CheckRadioButton,"BOOL CheckRadioButton(HWND,int,int,int);",user32.dll
+winuser.h,ChildWindowFromPoint,"HWND ChildWindowFromPoint(HWND,POINT);",user32.dll
+winuser.h,ChildWindowFromPointEx,"HWND ChildWindowFromPointEx(HWND,POINT,UINT);",user32.dll
+winuser.h,CloseTouchInputHandle,BOOL CloseTouchInputHandle(HTOUCHINPUT);,user32.dll
+winuser.h,CopyAcceleratorTableA,"int CopyAcceleratorTableA(HACCEL,LPACCEL,int);",user32.dll
+winuser.h,CopyAcceleratorTableW,"int CopyAcceleratorTableW(HACCEL,LPACCEL,int);",user32.dll
+winuser.h,CopyImage,"HANDLE CopyImage(HANDLE,UINT,int,int,UINT);",user32.dll
+winuser.h,CreateAcceleratorTableA,"HACCEL CreateAcceleratorTableA(LPACCEL,int);",user32.dll
+winuser.h,CreateAcceleratorTableW,"HACCEL CreateAcceleratorTableW(LPACCEL,int);",user32.dll
+winuser.h,CreateCursor,"HCURSOR CreateCursor(HINSTANCE,int,int,int,int,const void*,const void*);",user32.dll
+winuser.h,CreateDialogIndirectParamA,"HWND CreateDialogIndirectParamA(HINSTANCE,LPCDLGTEMPLATE,HWND,DLGPROC,LPARAM);",user32.dll
+winuser.h,CreateDialogIndirectParamW,"HWND CreateDialogIndirectParamW(HINSTANCE,LPCDLGTEMPLATE,HWND,DLGPROC,LPARAM);",user32.dll
+winuser.h,CreateIcon,"HICON CreateIcon(HINSTANCE,int,int,BYTE,BYTE,const BYTE*,const BYTE*);",user32.dll
+winuser.h,CreateIconFromResource,"HICON CreateIconFromResource(LPBYTE,DWORD,BOOL,DWORD);",user32.dll
+winuser.h,CreateIconFromResourceEx,"HICON CreateIconFromResourceEx(LPBYTE,DWORD,BOOL,DWORD,int,int,UINT);",user32.dll
+winuser.h,CreateMDIWindowA,"HWND CreateMDIWindowA(LPCSTR,LPCSTR,DWORD,int,int,int,int,HWND,HINSTANCE,LPARAM);",user32.dll
+winuser.h,CreateMDIWindowW,"HWND CreateMDIWindowW(LPCWSTR,LPCWSTR,DWORD,int,int,int,int,HWND,HINSTANCE,LPARAM);",user32.dll
+winuser.h,DefDlgProcA,"LRESULT DefDlgProcA(HWND,UINT,WPARAM,LPARAM);",user32.dll
+winuser.h,DefDlgProcW,"LRESULT DefDlgProcW(HWND,UINT,WPARAM,LPARAM);",user32.dll
+winuser.h,DefFrameProcA,"LRESULT DefFrameProcA(HWND,HWND,UINT,WPARAM,LPARAM);",user32.dll
+winuser.h,DefFrameProcW,"LRESULT DefFrameProcW(HWND,HWND,UINT,WPARAM,LPARAM);",user32.dll
+winuser.h,DefMDIChildProcA,"LRESULT DefMDIChildProcA(HWND,UINT,WPARAM,LPARAM);",user32.dll
+winuser.h,DefMDIChildProcW,"LRESULT DefMDIChildProcW(HWND,UINT,WPARAM,LPARAM);",user32.dll
+winuser.h,DefRawInputProc,"LRESULT DefRawInputProc(PRAWINPUT*,INT,UINT);",user32.dll
+winuser.h,DestroyAcceleratorTable,BOOL DestroyAcceleratorTable(HACCEL);,user32.dll
+winuser.h,DialogBoxIndirectParamA,"INT_PTR DialogBoxIndirectParamA(HINSTANCE,LPCDLGTEMPLATE,HWND,DLGPROC,LPARAM);",user32.dll
+winuser.h,DialogBoxIndirectParamW,"INT_PTR DialogBoxIndirectParamW(HINSTANCE,LPCDLGTEMPLATE,HWND,DLGPROC,LPARAM);",user32.dll
+winuser.h,DlgDirListA,"int DlgDirListA(HWND,LPSTR,int,int,UINT);",user32.dll
+winuser.h,DlgDirListComboBoxA,"int DlgDirListComboBoxA(HWND,LPSTR,int,int,UINT);",user32.dll
+winuser.h,DlgDirListComboBoxW,"int DlgDirListComboBoxW(HWND,LPWSTR,int,int,UINT);",user32.dll
+winuser.h,DlgDirListW,"int DlgDirListW(HWND,LPWSTR,int,int,UINT);",user32.dll
+winuser.h,DlgDirSelectComboBoxExA,"BOOL DlgDirSelectComboBoxExA(HWND,LPSTR,int,int);",user32.dll
+winuser.h,DlgDirSelectComboBoxExW,"BOOL DlgDirSelectComboBoxExW(HWND,LPWSTR,int,int);",user32.dll
+winuser.h,DlgDirSelectExA,"BOOL DlgDirSelectExA(HWND,LPSTR,int,int);",user32.dll
+winuser.h,DlgDirSelectExW,"BOOL DlgDirSelectExW(HWND,LPWSTR,int,int);",user32.dll
+winuser.h,DragDetect,"BOOL DragDetect(HWND,POINT);",user32.dll
+winuser.h,DrawStateA,"BOOL DrawStateA(HDC,HBRUSH,DRAWSTATEPROC,LPARAM,WPARAM,int,int,int,int,UINT);",user32.dll
+winuser.h,DrawStateW,"BOOL DrawStateW(HDC,HBRUSH,DRAWSTATEPROC,LPARAM,WPARAM,int,int,int,int,UINT);",user32.dll
+winuser.h,DrawTextExA,"int DrawTextExA(HDC,LPSTR,int,LPRECT,UINT,LPDRAWTEXTPARAMS);",user32.dll
+winuser.h,DrawTextExW,"int DrawTextExW(HDC,LPWSTR,int,LPRECT,UINT,LPDRAWTEXTPARAMS);",user32.dll
+winuser.h,EnableMenuItem,"BOOL EnableMenuItem(HMENU,UINT,UINT);",user32.dll
+winuser.h,EnableNonClientDpiScaling,BOOL EnableNonClientDpiScaling(HWND);,user32.dll
+winuser.h,EnumDisplayDevicesA,"BOOL EnumDisplayDevicesA(LPCSTR,DWORD,PDISPLAY_DEVICEA,DWORD);",user32.dll
+winuser.h,EnumDisplayDevicesW,"BOOL EnumDisplayDevicesW(LPCWSTR,DWORD,PDISPLAY_DEVICEW,DWORD);",user32.dll
+winuser.h,EnumDisplaySettingsA,"BOOL EnumDisplaySettingsA(LPCSTR,DWORD,DEVMODEA*);",user32.dll
+winuser.h,EnumDisplaySettingsExA,"BOOL EnumDisplaySettingsExA(LPCSTR,DWORD,DEVMODEA*,DWORD);",user32.dll
+winuser.h,EnumDisplaySettingsExW,"BOOL EnumDisplaySettingsExW(LPCWSTR,DWORD,DEVMODEW*,DWORD);",user32.dll
+winuser.h,EnumDisplaySettingsW,"BOOL EnumDisplaySettingsW(LPCWSTR,DWORD,DEVMODEW*);",user32.dll
+winuser.h,EnumPropsA,"int EnumPropsA(HWND,PROPENUMPROCA);",user32.dll
+winuser.h,EnumPropsExA,"int EnumPropsExA(HWND,PROPENUMPROCEXA,LPARAM);",user32.dll
+winuser.h,EnumPropsExW,"int EnumPropsExW(HWND,PROPENUMPROCEXW,LPARAM);",user32.dll
+winuser.h,EnumPropsW,"int EnumPropsW(HWND,PROPENUMPROCW);",user32.dll
+winuser.h,ExcludeUpdateRgn,"int ExcludeUpdateRgn(HDC,HWND);",user32.dll
+winuser.h,FlashWindow,"BOOL FlashWindow(HWND,BOOL);",user32.dll
+winuser.h,FlashWindowEx,BOOL FlashWindowEx(PFLASHWINFO);,user32.dll
+winuser.h,GetAltTabInfoA,"BOOL GetAltTabInfoA(HWND,int,PALTTABINFO,LPSTR,UINT);",user32.dll
+winuser.h,GetAltTabInfoW,"BOOL GetAltTabInfoW(HWND,int,PALTTABINFO,LPWSTR,UINT);",user32.dll
+winuser.h,GetClassLongA,"DWORD GetClassLongA(HWND,int);",user32.dll
+winuser.h,GetClassLongW,"DWORD GetClassLongW(HWND,int);",user32.dll
+winuser.h,GetClassWord,"WORD GetClassWord(HWND,int);",user32.dll
+winuser.h,GetDpiFromDpiAwarenessContext,UINT GetDpiFromDpiAwarenessContext(DPI_AWARENESS_CONTEXT);,user32.dll
+winuser.h,GetIconInfoExA,"BOOL GetIconInfoExA(HICON,PICONINFOEXA);",user32.dll
+winuser.h,GetIconInfoExW,"BOOL GetIconInfoExW(HICON,PICONINFOEXW);",user32.dll
+winuser.h,GetMenuStringA,"int GetMenuStringA(HMENU,UINT,LPSTR,int,UINT);",user32.dll
+winuser.h,GetMenuStringW,"int GetMenuStringW(HMENU,UINT,LPWSTR,int,UINT);",user32.dll
+winuser.h,GetMouseMovePointsEx,"int GetMouseMovePointsEx(UINT,LPMOUSEMOVEPOINT,LPMOUSEMOVEPOINT,int,DWORD);",user32.dll
+winuser.h,GetPropA,"HANDLE GetPropA(HWND,LPCSTR);",user32.dll
+winuser.h,GetPropW,"HANDLE GetPropW(HWND,LPCWSTR);",user32.dll
+winuser.h,GetRawInputBuffer,"UINT GetRawInputBuffer(PRAWINPUT,PUINT,UINT);",user32.dll
+winuser.h,GetRawInputData,"UINT GetRawInputData(HRAWINPUT,UINT,LPVOID,PUINT,UINT);",user32.dll
+winuser.h,GetRawInputDeviceInfoA,"UINT GetRawInputDeviceInfoA(HANDLE,UINT,LPVOID,PUINT);",user32.dll
+winuser.h,GetRawInputDeviceInfoW,"UINT GetRawInputDeviceInfoW(HANDLE,UINT,LPVOID,PUINT);",user32.dll
+winuser.h,GetRawInputDeviceList,"UINT GetRawInputDeviceList(PRAWINPUTDEVICELIST,PUINT,UINT);",user32.dll
+winuser.h,GetRegisteredRawInputDevices,"UINT GetRegisteredRawInputDevices(PRAWINPUTDEVICE,PUINT,UINT);",user32.dll
+winuser.h,GetSystemDpiForProcess,UINT GetSystemDpiForProcess(HANDLE);,user32.dll
+winuser.h,GetTabbedTextExtentA,"DWORD GetTabbedTextExtentA(HDC,LPCSTR,int,int,const INT*);",user32.dll
+winuser.h,GetTabbedTextExtentW,"DWORD GetTabbedTextExtentW(HDC,LPCWSTR,int,int,const INT*);",user32.dll
+winuser.h,GetThreadDpiAwarenessContext,DPI_AWARENESS_CONTEXT GetThreadDpiAwarenessContext(void);,user32.dll
+winuser.h,GetTouchInputInfo,"BOOL GetTouchInputInfo(HTOUCHINPUT,UINT,PTOUCHINPUT,int);",user32.dll
+winuser.h,GetWindowDpiAwarenessContext,DPI_AWARENESS_CONTEXT GetWindowDpiAwarenessContext(HWND);,user32.dll
+winuser.h,GetWindowModuleFileNameA,"UINT GetWindowModuleFileNameA(HWND,LPSTR,UINT);",user32.dll
+winuser.h,GetWindowModuleFileNameW,"UINT GetWindowModuleFileNameW(HWND,LPWSTR,UINT);",user32.dll
+winuser.h,GetWindowWord,"WORD GetWindowWord(HWND,int);",user32.dll
+winuser.h,GrayStringA,"BOOL GrayStringA(HDC,HBRUSH,GRAYSTRINGPROC,LPARAM,int,int,int,int,int);",user32.dll
+winuser.h,GrayStringW,"BOOL GrayStringW(HDC,HBRUSH,GRAYSTRINGPROC,LPARAM,int,int,int,int,int);",user32.dll
+winuser.h,InsertMenuItemA,"BOOL InsertMenuItemA(HMENU,UINT,BOOL,const MENUITEMINFOA*);",user32.dll
+winuser.h,InsertMenuItemW,"BOOL InsertMenuItemW(HMENU,UINT,BOOL,const MENUITEMINFOW*);",user32.dll
+winuser.h,IsTouchWindow,"BOOL IsTouchWindow(HWND,PULONG);",user32.dll
+winuser.h,IsValidDpiAwarenessContext,BOOL IsValidDpiAwarenessContext(DPI_AWARENESS_CONTEXT);,user32.dll
+winuser.h,LoadCursorFromFileA,HCURSOR LoadCursorFromFileA(LPCSTR);,user32.dll
+winuser.h,LoadCursorFromFileW,HCURSOR LoadCursorFromFileW(LPCWSTR);,user32.dll
+winuser.h,LogicalToPhysicalPoint,"BOOL LogicalToPhysicalPoint(HWND,LPPOINT);",user32.dll
+winuser.h,LogicalToPhysicalPointForPerMonitorDPI,"BOOL LogicalToPhysicalPointForPerMonitorDPI(HWND,LPPOINT);",user32.dll
+winuser.h,LookupIconIdFromDirectory,"int LookupIconIdFromDirectory(LPBYTE,BOOL);",user32.dll
+winuser.h,LookupIconIdFromDirectoryEx,"int LookupIconIdFromDirectoryEx(LPBYTE,BOOL,int,int,UINT);",user32.dll
+winuser.h,MessageBoxIndirectA,int MessageBoxIndirectA(const MSGBOXPARAMSA*);,user32.dll
+winuser.h,MessageBoxIndirectW,int MessageBoxIndirectW(const MSGBOXPARAMSW*);,user32.dll
+winuser.h,ModifyMenuA,"BOOL ModifyMenuA(HMENU,UINT,UINT,UINT_PTR,LPCSTR);",user32.dll
+winuser.h,ModifyMenuW,"BOOL ModifyMenuW(HMENU,UINT,UINT,UINT_PTR,LPCWSTR);",user32.dll
+winuser.h,MsgWaitForMultipleObjects,"DWORD MsgWaitForMultipleObjects(DWORD,const HANDLE*,BOOL,DWORD,DWORD);",user32.dll
+winuser.h,MsgWaitForMultipleObjectsEx,"DWORD MsgWaitForMultipleObjectsEx(DWORD,const HANDLE*,DWORD,DWORD,DWORD);",user32.dll
+winuser.h,PaintDesktop,BOOL PaintDesktop(HDC);,user32.dll
+winuser.h,PhysicalToLogicalPoint,"BOOL PhysicalToLogicalPoint(HWND,LPPOINT);",user32.dll
+winuser.h,PhysicalToLogicalPointForPerMonitorDPI,"BOOL PhysicalToLogicalPointForPerMonitorDPI(HWND,LPPOINT);",user32.dll
+winuser.h,PrintWindow,"BOOL PrintWindow(HWND,HDC,UINT);",user32.dll
+winuser.h,RealChildWindowFromPoint,"HWND RealChildWindowFromPoint(HWND,POINT);",user32.dll
+winuser.h,RealGetWindowClassA,"UINT RealGetWindowClassA(HWND,LPSTR,UINT);",user32.dll
+winuser.h,RealGetWindowClassW,"UINT RealGetWindowClassW(HWND,LPWSTR,UINT);",user32.dll
+winuser.h,RegisterRawInputDevices,"BOOL RegisterRawInputDevices(PCRAWINPUTDEVICE,UINT,UINT);",user32.dll
+winuser.h,RegisterTouchWindow,"BOOL RegisterTouchWindow(HWND,ULONG);",user32.dll
+winuser.h,RemovePropA,"HANDLE RemovePropA(HWND,LPCSTR);",user32.dll
+winuser.h,RemovePropW,"HANDLE RemovePropW(HWND,LPCWSTR);",user32.dll
+winuser.h,SendInput,"UINT SendInput(UINT,LPINPUT,int);",user32.dll
+winuser.h,SendMessageCallbackA,"BOOL SendMessageCallbackA(HWND,UINT,WPARAM,LPARAM,SENDASYNCPROC,ULONG_PTR);",user32.dll
+winuser.h,SendMessageCallbackW,"BOOL SendMessageCallbackW(HWND,UINT,WPARAM,LPARAM,SENDASYNCPROC,ULONG_PTR);",user32.dll
+winuser.h,SendMessageTimeoutA,"LRESULT SendMessageTimeoutA(HWND,UINT,WPARAM,LPARAM,UINT,UINT,PDWORD_PTR);",user32.dll
+winuser.h,SendMessageTimeoutW,"LRESULT SendMessageTimeoutW(HWND,UINT,WPARAM,LPARAM,UINT,UINT,PDWORD_PTR);",user32.dll
+winuser.h,SendNotifyMessageA,"BOOL SendNotifyMessageA(HWND,UINT,WPARAM,LPARAM);",user32.dll
+winuser.h,SendNotifyMessageW,"BOOL SendNotifyMessageW(HWND,UINT,WPARAM,LPARAM);",user32.dll
+winuser.h,SetClassLongA,"DWORD SetClassLongA(HWND,int,LONG);",user32.dll
+winuser.h,SetClassLongW,"DWORD SetClassLongW(HWND,int,LONG);",user32.dll
+winuser.h,SetClassWord,"WORD SetClassWord(HWND,int,WORD);",user32.dll
+winuser.h,SetCoalescableTimer,"UINT_PTR SetCoalescableTimer(HWND,UINT_PTR,UINT,TIMERPROC,ULONG);",user32.dll
+winuser.h,SetMenuItemInfoA,"BOOL SetMenuItemInfoA(HMENU,UINT,BOOL,const MENUITEMINFOA*);",user32.dll
+winuser.h,SetMenuItemInfoW,"BOOL SetMenuItemInfoW(HMENU,UINT,BOOL,const MENUITEMINFOW*);",user32.dll
+winuser.h,SetProcessDpiAwarenessContext,BOOL SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT);,user32.dll
+winuser.h,SetPropA,"BOOL SetPropA(HWND,LPCSTR,HANDLE);",user32.dll
+winuser.h,SetPropW,"BOOL SetPropW(HWND,LPCWSTR,HANDLE);",user32.dll
+winuser.h,SetThreadDpiAwarenessContext,DPI_AWARENESS_CONTEXT SetThreadDpiAwarenessContext(DPI_AWARENESS_CONTEXT);,user32.dll
+winuser.h,SetWindowWord,"WORD SetWindowWord(HWND,int,WORD);",user32.dll
+winuser.h,SwapMouseButton,BOOL SwapMouseButton(BOOL);,user32.dll
+winuser.h,SystemParametersInfoA,"BOOL SystemParametersInfoA(UINT,UINT,PVOID,UINT);",user32.dll
+winuser.h,SystemParametersInfoForDpi,"BOOL SystemParametersInfoForDpi(UINT,UINT,PVOID,UINT,UINT);",user32.dll
+winuser.h,SystemParametersInfoW,"BOOL SystemParametersInfoW(UINT,UINT,PVOID,UINT);",user32.dll
+winuser.h,TabbedTextOutA,"LONG TabbedTextOutA(HDC,int,int,LPCSTR,int,int,const INT*,int);",user32.dll
+winuser.h,TabbedTextOutW,"LONG TabbedTextOutW(HDC,int,int,LPCWSTR,int,int,const INT*,int);",user32.dll
+winuser.h,TileWindows,"WORD TileWindows(HWND,UINT,const RECT*,UINT,const HWND*);",user32.dll
+winuser.h,TranslateMDISysAccel,"BOOL TranslateMDISysAccel(HWND,LPMSG);",user32.dll
+winuser.h,UnregisterTouchWindow,BOOL UnregisterTouchWindow(HWND);,user32.dll
+winuser.h,UpdateLayeredWindow,"BOOL UpdateLayeredWindow(HWND,HDC,POINT*,SIZE*,HDC,POINT*,COLORREF,BLENDFUNCTION*,DWORD);",user32.dll
+winuser.h,UpdateLayeredWindowIndirect,"BOOL UpdateLayeredWindowIndirect(HWND,const UPDATELAYEREDWINDOWINFO*);",user32.dll
+winuser.h,WaitForInputIdle,"DWORD WaitForInputIdle(HANDLE,DWORD);",user32.dll
+winuser.h,WindowFromDC,HWND WindowFromDC(HDC);,user32.dll
+winuser.h,WindowFromPhysicalPoint,HWND WindowFromPhysicalPoint(POINT);,user32.dll
+wingdi.h,AddFontMemResourceEx,"HANDLE AddFontMemResourceEx(PVOID,DWORD,PVOID,DWORD*);",gdi32.dll
+wingdi.h,CancelDC,BOOL CancelDC(HDC);,gdi32.dll
+wingdi.h,ChoosePixelFormat,"int ChoosePixelFormat(HDC,const PIXELFORMATDESCRIPTOR*);",gdi32.dll
+wingdi.h,CreateBitmapIndirect,HBITMAP CreateBitmapIndirect(const BITMAP*);,gdi32.dll
+wingdi.h,CreateDCA,"HDC CreateDCA(LPCSTR,LPCSTR,LPCSTR,const DEVMODEA*);",gdi32.dll
+wingdi.h,CreateDCW,"HDC CreateDCW(LPCWSTR,LPCWSTR,LPCWSTR,const DEVMODEW*);",gdi32.dll
+wingdi.h,CreateDIBPatternBrush,"HBRUSH CreateDIBPatternBrush(HGLOBAL,UINT);",gdi32.dll
+wingdi.h,CreateDIBPatternBrushPt,"HBRUSH CreateDIBPatternBrushPt(const void*,UINT);",gdi32.dll
+wingdi.h,CreateDIBitmap,"HBITMAP CreateDIBitmap(HDC,const BITMAPINFOHEADER*,DWORD,const void*,const BITMAPINFO*,UINT);",gdi32.dll
+wingdi.h,CreateDiscardableBitmap,"HBITMAP CreateDiscardableBitmap(HDC,int,int);",gdi32.dll
+wingdi.h,CreateICA,"HDC CreateICA(LPCSTR,LPCSTR,LPCSTR,const DEVMODEA*);",gdi32.dll
+wingdi.h,CreateICW,"HDC CreateICW(LPCWSTR,LPCWSTR,LPCWSTR,const DEVMODEW*);",gdi32.dll
+wingdi.h,CreateScalableFontResourceA,"BOOL CreateScalableFontResourceA(DWORD,LPCSTR,LPCSTR,LPCSTR);",gdi32.dll
+wingdi.h,CreateScalableFontResourceW,"BOOL CreateScalableFontResourceW(DWORD,LPCWSTR,LPCWSTR,LPCWSTR);",gdi32.dll
+wingdi.h,DPtoLP,"BOOL DPtoLP(HDC,LPPOINT,int);",gdi32.dll
+wingdi.h,DescribePixelFormat,"int DescribePixelFormat(HDC,int,UINT,LPPIXELFORMATDESCRIPTOR);",gdi32.dll
+wingdi.h,DrawEscape,"int DrawEscape(HDC,int,int,LPCSTR);",gdi32.dll
+wingdi.h,EnumFontFamiliesA,"int EnumFontFamiliesA(HDC,LPCSTR,FONTENUMPROCA,LPARAM);",gdi32.dll
+wingdi.h,EnumFontFamiliesExA,"int EnumFontFamiliesExA(HDC,LPLOGFONTA,FONTENUMPROCA,LPARAM,DWORD);",gdi32.dll
+wingdi.h,EnumFontFamiliesExW,"int EnumFontFamiliesExW(HDC,LPLOGFONTW,FONTENUMPROCW,LPARAM,DWORD);",gdi32.dll
+wingdi.h,EnumFontFamiliesW,"int EnumFontFamiliesW(HDC,LPCWSTR,FONTENUMPROCW,LPARAM);",gdi32.dll
+wingdi.h,EnumFontsA,"int EnumFontsA(HDC,LPCSTR,FONTENUMPROCA,LPARAM);",gdi32.dll
+wingdi.h,EnumFontsW,"int EnumFontsW(HDC,LPCWSTR,FONTENUMPROCW,LPARAM);",gdi32.dll
+wingdi.h,EnumICMProfilesA,"int EnumICMProfilesA(HDC,ICMENUMPROCA,LPARAM);",gdi32.dll
+wingdi.h,EnumICMProfilesW,"int EnumICMProfilesW(HDC,ICMENUMPROCW,LPARAM);",gdi32.dll
+wingdi.h,EnumObjects,"int EnumObjects(HDC,int,GOBJENUMPROC,LPARAM);",gdi32.dll
+wingdi.h,Escape,"int Escape(HDC,int,int,LPCSTR,LPVOID);",gdi32.dll
+wingdi.h,ExtCreatePen,"HPEN ExtCreatePen(DWORD,DWORD,const LOGBRUSH*,DWORD,const DWORD*);",gdi32.dll
+wingdi.h,ExtCreateRegion,"HRGN ExtCreateRegion(const XFORM*,DWORD,const RGNDATA*);",gdi32.dll
+wingdi.h,ExtEscape,"int ExtEscape(HDC,int,int,LPCSTR,int,LPSTR);",gdi32.dll
+wingdi.h,ExtTextOutA,"BOOL ExtTextOutA(HDC,int,int,UINT,const RECT*,LPCSTR,UINT,const INT*);",gdi32.dll
+wingdi.h,ExtTextOutW,"BOOL ExtTextOutW(HDC,int,int,UINT,const RECT*,LPCWSTR,UINT,const INT*);",gdi32.dll
+wingdi.h,GdiAlphaBlend,"BOOL GdiAlphaBlend(HDC,int,int,int,int,HDC,int,int,int,int,BLENDFUNCTION);",gdi32.dll
+wingdi.h,GdiGradientFill,"BOOL GdiGradientFill(HDC,PTRIVERTEX,ULONG,PVOID,ULONG,ULONG);",gdi32.dll
+wingdi.h,GdiTransparentBlt,"BOOL GdiTransparentBlt(HDC,int,int,int,int,HDC,int,int,int,int,UINT);",gdi32.dll
+wingdi.h,GetCharABCWidthsI,"BOOL GetCharABCWidthsI(HDC,UINT,UINT,LPWORD,LPABC);",gdi32.dll
+wingdi.h,GetCharWidthA,"BOOL GetCharWidthA(HDC,UINT,UINT,LPINT);",gdi32.dll
+wingdi.h,GetCharWidthI,"BOOL GetCharWidthI(HDC,UINT,UINT,LPWORD,LPINT);",gdi32.dll
+wingdi.h,GetCharWidthW,"BOOL GetCharWidthW(HDC,UINT,UINT,LPINT);",gdi32.dll
+wingdi.h,GetColorAdjustment,"BOOL GetColorAdjustment(HDC,LPCOLORADJUSTMENT);",gdi32.dll
+wingdi.h,GetDeviceGammaRamp,"BOOL GetDeviceGammaRamp(HDC,LPVOID);",gdi32.dll
+wingdi.h,GetFontUnicodeRanges,"DWORD GetFontUnicodeRanges(HDC,LPGLYPHSET);",gdi32.dll
+wingdi.h,GetICMProfileA,"BOOL GetICMProfileA(HDC,LPDWORD,LPSTR);",gdi32.dll
+wingdi.h,GetICMProfileW,"BOOL GetICMProfileW(HDC,LPDWORD,LPWSTR);",gdi32.dll
+wingdi.h,GetKerningPairsA,"DWORD GetKerningPairsA(HDC,DWORD,LPKERNINGPAIR);",gdi32.dll
+wingdi.h,GetKerningPairsW,"DWORD GetKerningPairsW(HDC,DWORD,LPKERNINGPAIR);",gdi32.dll
+wingdi.h,GetPixelFormat,int GetPixelFormat(HDC);,gdi32.dll
+wingdi.h,GetRasterizerCaps,"BOOL GetRasterizerCaps(LPRASTERIZER_STATUS,UINT);",gdi32.dll
+wingdi.h,GetRegionData,"DWORD GetRegionData(HRGN,DWORD,LPRGNDATA);",gdi32.dll
+wingdi.h,GetTextCharsetInfo,"int GetTextCharsetInfo(HDC,LPFONTSIGNATURE,DWORD);",gdi32.dll
+wingdi.h,GetTextExtentExPointI,"BOOL GetTextExtentExPointI(HDC,LPWORD,int,int,LPINT,LPINT,LPSIZE);",gdi32.dll
+wingdi.h,GetTextExtentPointA,"BOOL GetTextExtentPointA(HDC,LPCSTR,int,LPSIZE);",gdi32.dll
+wingdi.h,GetTextExtentPointI,"BOOL GetTextExtentPointI(HDC,LPWORD,int,LPSIZE);",gdi32.dll
+wingdi.h,GetTextExtentPointW,"BOOL GetTextExtentPointW(HDC,LPCWSTR,int,LPSIZE);",gdi32.dll
+wingdi.h,LPtoDP,"BOOL LPtoDP(HDC,LPPOINT,int);",gdi32.dll
+wingdi.h,LineDDA,"BOOL LineDDA(int,int,int,int,LINEDDAPROC,LPARAM);",gdi32.dll
+wingdi.h,MaskBlt,"BOOL MaskBlt(HDC,int,int,int,int,HDC,int,int,HBITMAP,int,int,DWORD);",gdi32.dll
+wingdi.h,OffsetRgn,"int OffsetRgn(HRGN,int,int);",gdi32.dll
+wingdi.h,PlgBlt,"BOOL PlgBlt(HDC,const POINT*,HDC,int,int,int,int,HBITMAP,int,int);",gdi32.dll
+wingdi.h,PolyTextOutA,"BOOL PolyTextOutA(HDC,const POLYTEXTA*,int);",gdi32.dll
+wingdi.h,PolyTextOutW,"BOOL PolyTextOutW(HDC,const POLYTEXTW*,int);",gdi32.dll
+wingdi.h,RemoveFontMemResourceEx,BOOL RemoveFontMemResourceEx(HANDLE);,gdi32.dll
+wingdi.h,ResetDCA,"HDC ResetDCA(HDC,const DEVMODEA*);",gdi32.dll
+wingdi.h,ResetDCW,"HDC ResetDCW(HDC,const DEVMODEW*);",gdi32.dll
+wingdi.h,SetColorAdjustment,"BOOL SetColorAdjustment(HDC,const COLORADJUSTMENT*);",gdi32.dll
+wingdi.h,SetDIBitsToDevice,"int SetDIBitsToDevice(HDC,int,int,DWORD,DWORD,int,int,UINT,UINT,const void*,const BITMAPINFO*,UINT);",gdi32.dll
+wingdi.h,SetDeviceGammaRamp,"BOOL SetDeviceGammaRamp(HDC,LPVOID);",gdi32.dll
+wingdi.h,SetICMMode,"int SetICMMode(HDC,int);",gdi32.dll
+wingdi.h,SetICMProfileA,"BOOL SetICMProfileA(HDC,LPSTR);",gdi32.dll
+wingdi.h,SetICMProfileW,"BOOL SetICMProfileW(HDC,LPWSTR);",gdi32.dll
+wingdi.h,SetPixelFormat,"BOOL SetPixelFormat(HDC,int,const PIXELFORMATDESCRIPTOR*);",gdi32.dll
+wingdi.h,StartDocA,"int StartDocA(HDC,const DOCINFOA*);",gdi32.dll
+wingdi.h,StartDocW,"int StartDocW(HDC,const DOCINFOW*);",gdi32.dll
+wingdi.h,StretchDIBits,"int StretchDIBits(HDC,int,int,int,int,int,int,int,int,const void*,const BITMAPINFO*,UINT,DWORD);",gdi32.dll
+wingdi.h,SwapBuffers,BOOL SwapBuffers(HDC);,gdi32.dll
+wingdi.h,TranslateCharsetInfo,"BOOL TranslateCharsetInfo(DWORD*,LPCHARSETINFO,DWORD);",gdi32.dll
+wingdi.h,UnrealizeObject,BOOL UnrealizeObject(HGDIOBJ);,gdi32.dll

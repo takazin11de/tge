@@ -1,0 +1,104 @@
+#pragma once
+#define __STDC_VERSION_STDINT_H__ 202311L
+
+typedef signed char int8_t;typedef unsigned char uint8_t;typedef short int16_t;typedef unsigned short uint16_t;typedef int int32_t;typedef unsigned int uint32_t;typedef long long int64_t;typedef unsigned long long uint64_t;typedef long long intptr_t;typedef unsigned long long uintptr_t;
+typedef long long intmax_t;typedef unsigned long long uintmax_t;
+typedef int8_t int_least8_t;typedef uint8_t uint_least8_t;typedef int8_t int_fast8_t;typedef uint8_t uint_fast8_t;
+typedef int16_t int_least16_t;typedef uint16_t uint_least16_t;typedef int16_t int_fast16_t;typedef uint16_t uint_fast16_t;
+typedef int32_t int_least32_t;typedef uint32_t uint_least32_t;typedef int32_t int_fast32_t;typedef uint32_t uint_fast32_t;
+typedef int64_t int_least64_t;typedef uint64_t uint_least64_t;typedef int64_t int_fast64_t;typedef uint64_t uint_fast64_t;
+
+#define UINT64_MAX 18446744073709551615ULL
+#define INT32_MAX 2147483647
+#define UINT32_MAX 4294967295U
+#define UINTPTR_MAX 18446744073709551615ULL
+#define INTPTR_MAX 9223372036854775807LL
+#define SIZE_MAX 18446744073709551615ULL
+#define INT64_MAX 9223372036854775807LL
+#define INT64_MIN (-9223372036854775807LL-1)
+#define INT32_MIN (-2147483647-1)
+#define UINT16_MAX 65535
+#define INT16_MAX 32767
+#define INT16_MIN (-32767-1)
+#define UINT8_MAX 255
+#define INT8_MAX 127
+#define INT8_MIN (-127-1)
+#define UINTMAX_C(x) x##ULL
+#define INTMAX_C(x) x##LL
+#define UINT64_C(x) x##ULL
+#define INT64_C(x) x##LL
+#define UINT32_C(x) x##U
+#define INT32_C(x) x
+#define UINT16_C(x) x
+#define INT16_C(x) x
+#define UINT8_C(x) x
+#define INT8_C(x) x
+#define WINT_WIDTH 16
+#define WINT_MAX 65535
+#define WINT_MIN 0
+#define WCHAR_WIDTH 16
+#define WCHAR_MAX 65535
+#define WCHAR_MIN 0
+#define SIG_ATOMIC_WIDTH 32
+#define SIG_ATOMIC_MAX INT32_MAX
+#define SIG_ATOMIC_MIN INT32_MIN
+#define SIZE_WIDTH 64
+#define PTRDIFF_WIDTH 64
+#define PTRDIFF_MAX INT64_MAX
+#define PTRDIFF_MIN INT64_MIN
+#define UINTPTR_WIDTH 64
+#define INTPTR_WIDTH 64
+#define INTPTR_MIN INT64_MIN
+#define UINTMAX_WIDTH 64
+#define INTMAX_WIDTH 64
+#define UINTMAX_MAX UINT64_MAX
+#define INTMAX_MAX INT64_MAX
+#define INTMAX_MIN INT64_MIN
+#define UINT64_WIDTH 64
+#define INT64_WIDTH 64
+#define UINT_FAST64_WIDTH 64
+#define INT_FAST64_WIDTH 64
+#define UINT_FAST64_MAX UINT64_MAX
+#define INT_FAST64_MAX INT64_MAX
+#define INT_FAST64_MIN INT64_MIN
+#define UINT_LEAST64_WIDTH 64
+#define INT_LEAST64_WIDTH 64
+#define UINT_LEAST64_MAX UINT64_MAX
+#define INT_LEAST64_MAX INT64_MAX
+#define INT_LEAST64_MIN INT64_MIN
+#define UINT32_WIDTH 32
+#define INT32_WIDTH 32
+#define UINT_FAST32_WIDTH 32
+#define INT_FAST32_WIDTH 32
+#define UINT_FAST32_MAX UINT32_MAX
+#define INT_FAST32_MAX INT32_MAX
+#define INT_FAST32_MIN INT32_MIN
+#define UINT_LEAST32_WIDTH 32
+#define INT_LEAST32_WIDTH 32
+#define UINT_LEAST32_MAX UINT32_MAX
+#define INT_LEAST32_MAX INT32_MAX
+#define INT_LEAST32_MIN INT32_MIN
+#define UINT16_WIDTH 16
+#define INT16_WIDTH 16
+#define UINT_FAST16_WIDTH 16
+#define INT_FAST16_WIDTH 16
+#define UINT_FAST16_MAX UINT16_MAX
+#define INT_FAST16_MAX INT16_MAX
+#define INT_FAST16_MIN INT16_MIN
+#define UINT_LEAST16_WIDTH 16
+#define INT_LEAST16_WIDTH 16
+#define UINT_LEAST16_MAX UINT16_MAX
+#define INT_LEAST16_MAX INT16_MAX
+#define INT_LEAST16_MIN INT16_MIN
+#define UINT8_WIDTH 8
+#define INT8_WIDTH 8
+#define UINT_FAST8_WIDTH 8
+#define INT_FAST8_WIDTH 8
+#define UINT_FAST8_MAX UINT8_MAX
+#define INT_FAST8_MAX INT8_MAX
+#define INT_FAST8_MIN INT8_MIN
+#define UINT_LEAST8_WIDTH 8
+#define INT_LEAST8_WIDTH 8
+#define UINT_LEAST8_MAX UINT8_MAX
+#define INT_LEAST8_MAX INT8_MAX
+#define INT_LEAST8_MIN INT8_MIN

@@ -1,0 +1,148 @@
+#pragma wcc_lib kernel32
+#pragma once
+#include <_wcc_win.h>
+void Sleep(DWORD);
+DWORD WaitForSingleObject(HANDLE,DWORD);
+HANDLE CreateEventW(LPSECURITY_ATTRIBUTES,BOOL,BOOL,LPCWSTR);
+BOOL SetEvent(HANDLE);
+BOOL ResetEvent(HANDLE);
+HANDLE CreateMutexW(LPSECURITY_ATTRIBUTES,BOOL,LPCWSTR);
+BOOL ReleaseMutex(HANDLE);
+
+#define WAIT_FAILED 0xffffffffUL
+#define WAIT_TIMEOUT 258
+#define WAIT_OBJECT_0 0
+
+typedef struct _RTL_CRITICAL_SECTION {PVOID DebugInfo; LONG LockCount,RecursionCount;HANDLE OwningThread,LockSemaphore;ULONG_PTR SpinCount;} CRITICAL_SECTION,*PCRITICAL_SECTION,*LPCRITICAL_SECTION;
+typedef struct {PVOID Ptr;} SRWLOCK,*PSRWLOCK;
+typedef struct {PVOID Ptr;} CONDITION_VARIABLE,*PCONDITION_VARIABLE;
+#define SRWLOCK_INIT {0}
+#define CONDITION_VARIABLE_INIT {0}
+
+DWORD SleepEx(DWORD,BOOL);
+DWORD WaitForSingleObjectEx(HANDLE,DWORD,BOOL);
+DWORD WaitForMultipleObjects(DWORD,const HANDLE*,BOOL,DWORD);
+DWORD WaitForMultipleObjectsEx(DWORD,const HANDLE*,BOOL,DWORD,BOOL);
+DWORD SignalObjectAndWait(HANDLE,HANDLE,DWORD,BOOL);
+HANDLE CreateSemaphoreA(LPSECURITY_ATTRIBUTES,LONG,LONG,LPCSTR);
+HANDLE CreateSemaphoreW(LPSECURITY_ATTRIBUTES,LONG,LONG,LPCWSTR);
+BOOL ReleaseSemaphore(HANDLE,LONG,LPLONG);
+HANDLE OpenMutexA(DWORD,BOOL,LPCSTR);
+HANDLE OpenMutexW(DWORD,BOOL,LPCWSTR);
+HANDLE OpenEventA(DWORD,BOOL,LPCSTR);
+HANDLE OpenEventW(DWORD,BOOL,LPCWSTR);
+HANDLE OpenSemaphoreA(DWORD,BOOL,LPCSTR);
+HANDLE OpenSemaphoreW(DWORD,BOOL,LPCWSTR);
+void InitializeCriticalSection(LPCRITICAL_SECTION);
+BOOL InitializeCriticalSectionAndSpinCount(LPCRITICAL_SECTION,DWORD);
+BOOL InitializeCriticalSectionEx(LPCRITICAL_SECTION,DWORD,DWORD);
+void EnterCriticalSection(LPCRITICAL_SECTION);
+BOOL TryEnterCriticalSection(LPCRITICAL_SECTION);
+void LeaveCriticalSection(LPCRITICAL_SECTION);
+void DeleteCriticalSection(LPCRITICAL_SECTION);
+void InitializeSRWLock(PSRWLOCK);
+void AcquireSRWLockExclusive(PSRWLOCK);
+void AcquireSRWLockShared(PSRWLOCK);
+void ReleaseSRWLockExclusive(PSRWLOCK);
+void ReleaseSRWLockShared(PSRWLOCK);
+BOOLEAN TryAcquireSRWLockShared(PSRWLOCK);
+BOOLEAN TryAcquireSRWLockExclusive(PSRWLOCK);
+void InitializeConditionVariable(PCONDITION_VARIABLE);
+BOOL SleepConditionVariableCS(PCONDITION_VARIABLE,PCRITICAL_SECTION,DWORD);
+BOOL SleepConditionVariableSRW(PCONDITION_VARIABLE,PSRWLOCK,DWORD,ULONG);
+void WakeConditionVariable(PCONDITION_VARIABLE);
+void WakeAllConditionVariable(PCONDITION_VARIABLE);
+
+#define WAIT_ABANDONED 128
+#define WAIT_ABANDONED_0 128
+#define WAIT_IO_COMPLETION 192
+#define MAXIMUM_WAIT_OBJECTS 64
+#define CONDITION_VARIABLE_LOCKMODE_SHARED 1
+
+HANDLE CreateEventA(LPSECURITY_ATTRIBUTES,BOOL,BOOL,LPCSTR);
+
+HANDLE CreateMutexA(LPSECURITY_ATTRIBUTES,BOOL,LPCSTR);
+
+#ifdef UNICODE
+#define CreateEvent CreateEventW
+#define CreateMutex CreateMutexW
+#define CreateSemaphore CreateSemaphoreW
+#define OpenMutex OpenMutexW
+#define OpenEvent OpenEventW
+#define OpenSemaphore OpenSemaphoreW
+
+#else
+#define CreateEvent CreateEventA
+#define CreateMutex CreateMutexA
+#define CreateSemaphore CreateSemaphoreA
+#define OpenMutex OpenMutexA
+#define OpenEvent OpenEventA
+#define OpenSemaphore OpenSemaphoreA
+
+#endif
+
+typedef union _RTL_RUN_ONCE { PVOID Ptr; } INIT_ONCE,*PINIT_ONCE,*LPINIT_ONCE;
+typedef BOOL (*PINIT_ONCE_FN)(PINIT_ONCE,PVOID,PVOID*);
+typedef void (*PTIMERAPCROUTINE)(LPVOID,DWORD,DWORD);
+typedef struct _RTL_BARRIER {
+ DWORD Reserved1,Reserved2; ULONG_PTR Reserved3[2]; DWORD Reserved4,Reserved5;
+} SYNCHRONIZATION_BARRIER,*PSYNCHRONIZATION_BARRIER,*LPSYNCHRONIZATION_BARRIER;
+#define INIT_ONCE_STATIC_INIT {0}
+void InitOnceInitialize(PINIT_ONCE);
+BOOL InitOnceBeginInitialize(LPINIT_ONCE,DWORD,PBOOL,LPVOID*);
+BOOL InitOnceComplete(LPINIT_ONCE,DWORD,LPVOID);
+BOOL InitOnceExecuteOnce(PINIT_ONCE,PINIT_ONCE_FN,PVOID,LPVOID*);
+BOOL InitializeSynchronizationBarrier(LPSYNCHRONIZATION_BARRIER,LONG,LONG);
+BOOL EnterSynchronizationBarrier(LPSYNCHRONIZATION_BARRIER,DWORD);
+BOOL DeleteSynchronizationBarrier(LPSYNCHRONIZATION_BARRIER);
+DWORD SetCriticalSectionSpinCount(LPCRITICAL_SECTION,DWORD);
+HANDLE CreateEventExA(LPSECURITY_ATTRIBUTES,LPCSTR,DWORD,DWORD);
+HANDLE CreateEventExW(LPSECURITY_ATTRIBUTES,LPCWSTR,DWORD,DWORD);
+HANDLE CreateMutexExA(LPSECURITY_ATTRIBUTES,LPCSTR,DWORD,DWORD);
+HANDLE CreateMutexExW(LPSECURITY_ATTRIBUTES,LPCWSTR,DWORD,DWORD);
+HANDLE CreateSemaphoreExA(LPSECURITY_ATTRIBUTES,LONG,LONG,LPCSTR,DWORD,DWORD);
+HANDLE CreateSemaphoreExW(LPSECURITY_ATTRIBUTES,LONG,LONG,LPCWSTR,DWORD,DWORD);
+HANDLE CreateWaitableTimerA(LPSECURITY_ATTRIBUTES,BOOL,LPCSTR);
+HANDLE CreateWaitableTimerW(LPSECURITY_ATTRIBUTES,BOOL,LPCWSTR);
+HANDLE CreateWaitableTimerExA(LPSECURITY_ATTRIBUTES,LPCSTR,DWORD,DWORD);
+HANDLE CreateWaitableTimerExW(LPSECURITY_ATTRIBUTES,LPCWSTR,DWORD,DWORD);
+HANDLE OpenWaitableTimerA(DWORD,BOOL,LPCSTR);
+HANDLE OpenWaitableTimerW(DWORD,BOOL,LPCWSTR);
+BOOL SetWaitableTimer(HANDLE,const LARGE_INTEGER*,LONG,PTIMERAPCROUTINE,LPVOID,BOOL);
+BOOL CancelWaitableTimer(HANDLE);
+#ifdef UNICODE
+#define CreateEventEx CreateEventExW
+#define CreateMutexEx CreateMutexExW
+#define CreateSemaphoreEx CreateSemaphoreExW
+#define CreateWaitableTimer CreateWaitableTimerW
+#define CreateWaitableTimerEx CreateWaitableTimerExW
+#define OpenWaitableTimer OpenWaitableTimerW
+#else
+#define CreateEventEx CreateEventExA
+#define CreateMutexEx CreateMutexExA
+#define CreateSemaphoreEx CreateSemaphoreExA
+#define CreateWaitableTimer CreateWaitableTimerA
+#define CreateWaitableTimerEx CreateWaitableTimerExA
+#define OpenWaitableTimer OpenWaitableTimerA
+#endif
+#define INIT_ONCE_CHECK_ONLY 1
+#define INIT_ONCE_ASYNC 2
+#define INIT_ONCE_INIT_FAILED 4
+#define INIT_ONCE_CTX_RESERVED_BITS 2
+#define SYNCHRONIZATION_BARRIER_FLAGS_SPIN_ONLY 1
+#define SYNCHRONIZATION_BARRIER_FLAGS_BLOCK_ONLY 2
+#define SYNCHRONIZATION_BARRIER_FLAGS_NO_DELETE 4
+#define CREATE_EVENT_MANUAL_RESET 1
+#define CREATE_EVENT_INITIAL_SET 2
+#define CREATE_MUTEX_INITIAL_OWNER 1
+#define CREATE_WAITABLE_TIMER_MANUAL_RESET 1
+#define CREATE_WAITABLE_TIMER_HIGH_RESOLUTION 2
+#define EVENT_MODIFY_STATE 2
+#define EVENT_ALL_ACCESS 0x1f0003
+#define MUTEX_MODIFY_STATE 1
+#define MUTEX_ALL_ACCESS 0x1f0001
+#define SEMAPHORE_MODIFY_STATE 2
+#define SEMAPHORE_ALL_ACCESS 0x1f0003
+#define TIMER_QUERY_STATE 1
+#define TIMER_MODIFY_STATE 2
+#define TIMER_ALL_ACCESS 0x1f0003

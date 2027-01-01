@@ -1,0 +1,11 @@
+# From repository root: mingw32-make split
+TGE ?= ./tge.exe
+OBJECTS = example.o fact.o
+.DELETE_ON_ERROR:
+split-example.exe: $(OBJECTS) tge.exe
+	$(TGE) link -o $@ $(OBJECTS)
+
+%.o: examples/%.c tge.exe
+	$(TGE) cc -c -MMD -MP -o $@ $<
+
+-include $(OBJECTS:.o=.d)

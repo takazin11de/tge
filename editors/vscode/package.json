@@ -1,0 +1,25 @@
+{
+  "name": "tge-c",
+  "displayName": "TGE C",
+  "publisher": "tge",
+  "version": "0.50.0",
+  "license": "0BSD",
+  "description": "C diagnostics, completion, navigation, signature help and formatting with tge clsp.",
+  "engines": {"vscode": "^1.85.0"},
+  "categories": ["Programming Languages", "Formatters"],
+  "main": "./extension.js",
+  "activationEvents": ["onLanguage:c", "onCommand:tge.restart"],
+  "capabilities": {"untrustedWorkspaces": {"supported": false}},
+  "contributes": {
+    "configurationDefaults": {"[c]":{"editor.tabSize":2,"editor.insertSpaces":true}},
+    "commands": [{"command":"tge.restart","title":"TGE: Restart Language Server"}],
+    "configuration": {
+      "title": "TGE",
+      "properties": {
+        "tge.executable": {"type":"string","default":"tge.exe","scope":"machine","description":"TGE executable on PATH or an absolute path to tge.exe."},
+        "tge.clangFormatPath": {"type":"string","default":"","scope":"machine","description":"Optional absolute path to clang-format. Leave empty for the built-in TGE formatter."},
+        "tge.diagnosticDelay": {"type":"number","default":250,"minimum":0,"maximum":3000,"description":"Delay in milliseconds after an edit before sending changes to TGE."}
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+#pragma wcc_lib dwmapi
+#pragma once
+#include <_wcc_win.h>
+HRESULT DwmIsCompositionEnabled(BOOL*);
+HRESULT DwmGetWindowAttribute(HWND,DWORD,PVOID,DWORD);
+HRESULT DwmSetWindowAttribute(HWND,DWORD,LPCVOID,DWORD);
+HRESULT DwmFlush(void);
+
+
+typedef struct _MARGINS {int cxLeftWidth,cxRightWidth,cyTopHeight,cyBottomHeight;} MARGINS;
+
+#pragma pack(push,1)
+typedef struct _DWM_BLURBEHIND {DWORD dwFlags;BOOL fEnable;HRGN hRgnBlur;BOOL fTransitionOnMaximized;} DWM_BLURBEHIND;
+#pragma pack(pop)
+typedef const MARGINS *PC_MARGINS;typedef const DWM_BLURBEHIND *PC_DWM_BLURBEHIND;
+HRESULT DwmExtendFrameIntoClientArea(HWND,PC_MARGINS);
+HRESULT DwmGetColorizationColor(DWORD*,BOOL*);
+HRESULT DwmEnableBlurBehindWindow(HWND,PC_DWM_BLURBEHIND);
+
+#define DWM_BB_ENABLE 1
+#define DWM_BB_BLURREGION 2
+#define DWM_BB_TRANSITIONONMAXIMIZED 4
+
+typedef enum DWMWINDOWATTRIBUTE {
+ DWMWA_EXTENDED_FRAME_BOUNDS = 9,
+ DWMWA_CLOAKED = 14,
+ DWMWA_USE_IMMERSIVE_DARK_MODE = 20,
+ DWMWA_WINDOW_CORNER_PREFERENCE = 33,
+ DWMWA_BORDER_COLOR = 34,
+ DWMWA_CAPTION_COLOR = 35,
+ DWMWA_TEXT_COLOR = 36,
+ DWMWA_SYSTEMBACKDROP_TYPE = 38
+} DWMWINDOWATTRIBUTE;
+
+typedef enum {
+ DWMWCP_DEFAULT = 0,
+ DWMWCP_DONOTROUND = 1,
+ DWMWCP_ROUND = 2,
+ DWMWCP_ROUNDSMALL = 3
+} DWM_WINDOW_CORNER_PREFERENCE;

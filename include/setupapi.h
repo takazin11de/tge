@@ -1,0 +1,76 @@
+#pragma once
+#pragma wcc_lib setupapi
+#include <_wcc_win.h>
+typedef HANDLE HDEVINFO;
+typedef DWORD DEVINST;
+typedef struct _SP_DEVINFO_DATA {
+ DWORD cbSize;GUID ClassGuid;DWORD DevInst;ULONG_PTR Reserved;
+} SP_DEVINFO_DATA,*PSP_DEVINFO_DATA;
+typedef struct _SP_DEVICE_INTERFACE_DATA {
+ DWORD cbSize;GUID InterfaceClassGuid;DWORD Flags;ULONG_PTR Reserved;
+} SP_DEVICE_INTERFACE_DATA,*PSP_DEVICE_INTERFACE_DATA;
+#define DIGCF_DEFAULT 1
+#define DIGCF_PRESENT 2
+#define DIGCF_ALLCLASSES 4
+#define DIGCF_PROFILE 8
+#define DIGCF_DEVICEINTERFACE 16
+#define SPINT_ACTIVE 1
+#define SPINT_DEFAULT 2
+#define SPINT_REMOVED 4
+#define SPDRP_DEVICEDESC 0
+#define SPDRP_HARDWAREID 1
+#define SPDRP_COMPATIBLEIDS 2
+#define SPDRP_SERVICE 4
+#define SPDRP_CLASS 7
+#define SPDRP_CLASSGUID 8
+#define SPDRP_DRIVER 9
+#define SPDRP_MFG 11
+#define SPDRP_FRIENDLYNAME 12
+#define SPDRP_LOCATION_INFORMATION 13
+#define SPDRP_PHYSICAL_DEVICE_OBJECT_NAME 14
+#define SPDRP_CAPABILITIES 15
+#define SPDRP_ENUMERATOR_NAME 22
+BOOL WINAPI SetupDiDestroyDeviceInfoList(HDEVINFO);
+BOOL WINAPI SetupDiEnumDeviceInfo(HDEVINFO,DWORD,PSP_DEVINFO_DATA);
+BOOL WINAPI SetupDiEnumDeviceInterfaces(HDEVINFO,PSP_DEVINFO_DATA,const GUID*,DWORD,PSP_DEVICE_INTERFACE_DATA);
+HDEVINFO WINAPI SetupDiCreateDeviceInfoList(const GUID*,HWND);
+BOOL WINAPI SetupDiGetDeviceInfoListClass(HDEVINFO,LPGUID);
+
+typedef struct _SP_DEVICE_INTERFACE_DETAIL_DATA_A {DWORD cbSize;CHAR DevicePath[1];} SP_DEVICE_INTERFACE_DETAIL_DATA_A,*PSP_DEVICE_INTERFACE_DETAIL_DATA_A;
+HDEVINFO WINAPI SetupDiGetClassDevsA(const GUID*,LPCSTR,HWND,DWORD);
+BOOL WINAPI SetupDiGetDeviceInterfaceDetailA(HDEVINFO,PSP_DEVICE_INTERFACE_DATA,PSP_DEVICE_INTERFACE_DETAIL_DATA_A,DWORD,PDWORD,PSP_DEVINFO_DATA);
+BOOL WINAPI SetupDiGetDeviceInstanceIdA(HDEVINFO,PSP_DEVINFO_DATA,LPSTR,DWORD,PDWORD);
+BOOL WINAPI SetupDiGetDeviceRegistryPropertyA(HDEVINFO,PSP_DEVINFO_DATA,DWORD,PDWORD,PBYTE,DWORD,PDWORD);
+BOOL WINAPI SetupDiClassNameFromGuidA(const GUID*,LPSTR,DWORD,PDWORD);
+BOOL WINAPI SetupDiGetClassDescriptionA(const GUID*,LPSTR,DWORD,PDWORD);
+BOOL WINAPI SetupDiOpenDeviceInfoA(HDEVINFO,LPCSTR,HWND,DWORD,PSP_DEVINFO_DATA);
+
+typedef struct _SP_DEVICE_INTERFACE_DETAIL_DATA_W {DWORD cbSize;WCHAR DevicePath[1];} SP_DEVICE_INTERFACE_DETAIL_DATA_W,*PSP_DEVICE_INTERFACE_DETAIL_DATA_W;
+HDEVINFO WINAPI SetupDiGetClassDevsW(const GUID*,LPCWSTR,HWND,DWORD);
+BOOL WINAPI SetupDiGetDeviceInterfaceDetailW(HDEVINFO,PSP_DEVICE_INTERFACE_DATA,PSP_DEVICE_INTERFACE_DETAIL_DATA_W,DWORD,PDWORD,PSP_DEVINFO_DATA);
+BOOL WINAPI SetupDiGetDeviceInstanceIdW(HDEVINFO,PSP_DEVINFO_DATA,LPWSTR,DWORD,PDWORD);
+BOOL WINAPI SetupDiGetDeviceRegistryPropertyW(HDEVINFO,PSP_DEVINFO_DATA,DWORD,PDWORD,PBYTE,DWORD,PDWORD);
+BOOL WINAPI SetupDiClassNameFromGuidW(const GUID*,LPWSTR,DWORD,PDWORD);
+BOOL WINAPI SetupDiGetClassDescriptionW(const GUID*,LPWSTR,DWORD,PDWORD);
+BOOL WINAPI SetupDiOpenDeviceInfoW(HDEVINFO,LPCWSTR,HWND,DWORD,PSP_DEVINFO_DATA);
+#ifdef UNICODE
+#define SP_DEVICE_INTERFACE_DETAIL_DATA SP_DEVICE_INTERFACE_DETAIL_DATA_W
+#define PSP_DEVICE_INTERFACE_DETAIL_DATA PSP_DEVICE_INTERFACE_DETAIL_DATA_W
+#define SetupDiGetClassDevs SetupDiGetClassDevsW
+#define SetupDiGetDeviceInterfaceDetail SetupDiGetDeviceInterfaceDetailW
+#define SetupDiGetDeviceInstanceId SetupDiGetDeviceInstanceIdW
+#define SetupDiGetDeviceRegistryProperty SetupDiGetDeviceRegistryPropertyW
+#define SetupDiClassNameFromGuid SetupDiClassNameFromGuidW
+#define SetupDiGetClassDescription SetupDiGetClassDescriptionW
+#define SetupDiOpenDeviceInfo SetupDiOpenDeviceInfoW
+#else
+#define SP_DEVICE_INTERFACE_DETAIL_DATA SP_DEVICE_INTERFACE_DETAIL_DATA_A
+#define PSP_DEVICE_INTERFACE_DETAIL_DATA PSP_DEVICE_INTERFACE_DETAIL_DATA_A
+#define SetupDiGetClassDevs SetupDiGetClassDevsA
+#define SetupDiGetDeviceInterfaceDetail SetupDiGetDeviceInterfaceDetailA
+#define SetupDiGetDeviceInstanceId SetupDiGetDeviceInstanceIdA
+#define SetupDiGetDeviceRegistryProperty SetupDiGetDeviceRegistryPropertyA
+#define SetupDiClassNameFromGuid SetupDiClassNameFromGuidA
+#define SetupDiGetClassDescription SetupDiGetClassDescriptionA
+#define SetupDiOpenDeviceInfo SetupDiOpenDeviceInfoA
+#endif

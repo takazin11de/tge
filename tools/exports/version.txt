@@ -1,0 +1,8 @@
+GetFileVersionInfoA
+GetFileVersionInfoSizeA
+GetFileVersionInfoSizeW
+GetFileVersionInfoW
+VerLanguageNameA
+VerLanguageNameW
+VerQueryValueA
+VerQueryValueW
