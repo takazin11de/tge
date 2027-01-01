@@ -1,5 +1,12 @@
 # TGE — Tiny Generator for Executables
 
+[![GitHub Release](https://img.shields.io/github/v/release/takazin11de/tge)](https://github.com/takazin11de/tge/releases/latest)
+[![License](https://img.shields.io/badge/license-0BSD-blue.svg)](LICENSE)
+
+**[最新版をダウンロード](https://github.com/takazin11de/tge/releases/latest)**
+・
+[リリース一覧](https://github.com/takazin11de/tge/releases)
+
 Windows x64 向けの C コンパイラと開発ツールです。コンパイル、COFF オブジェクトの生成、PE 実行ファイルや DLL のリンクを `tge.exe` から行えます。C23 の言語機能と標準ライブラリを実装し、コード補完や整形に使える言語サーバーも内蔵しています。
 
 [使い方](docs/toolchain.md) · [サンプル](examples/README.md) · [VS Code](editors/vscode/README.md) · [検証](docs/testing.md) · [資料一覧](docs/README.md)
